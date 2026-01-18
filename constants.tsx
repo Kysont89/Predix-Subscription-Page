@@ -6,57 +6,55 @@ import { Package, VipLevel } from './types';
 // This prevents exposure of admin addresses in client-side constants
 
 export const COLORS = {
-  primary: '#0b71ff', // XOX Blue
-  secondary: '#0b71ff', // XOX Blue
-  background: '#030303',
-  card: '#111111',
+  primary: '#3ECDB4', // Predix Teal
+  secondary: '#3ECDB4', // Predix Teal
+  background: '#0A0A0C',
+  card: '#121214',
   text: '#FFFFFF',
-  muted: '#929292'
+  muted: '#A0A0A8'
 };
 
 export const PACKAGES: Package[] = [
   {
     id: 1,
-    name: "VIP 3 - ELITE ACCESS",
+    name: "LEVEL 1 PARTNER",
     price: 5000,
     level: VipLevel.BRONZE,
-    tradingFee: "0.0028",
-    feeDiscount: "10%",
-    pointMultiplier: "1.1x",
-    rebate: "15%",
-    maintenanceVolume: "5M",
+    affiliateFee: "40%",
+    freeToken: "5,000U",
+    rebate: "40%",
+    earlyPoints: true,
   },
   {
     id: 2,
-    name: "VIP 4 - PRO TRADER",
-    price: 15000,
+    name: "LEVEL 2 PARTNER",
+    price: 10000,
     level: VipLevel.SILVER,
-    tradingFee: "0.0024",
-    feeDiscount: "20%",
-    pointMultiplier: "1.25x",
-    rebate: "30%",
-    maintenanceVolume: "50M",
-    maintenanceUsers: 30,
+    affiliateFee: "50%",
+    freeToken: "10,000U",
+    rebate: "50%",
+    earlyPoints: true,
   },
   {
     id: 3,
-    name: "VIP 5 - STAR AMBASSADOR",
-    price: 38000,
+    name: "LEVEL 3 PARTNER",
+    price: 20000,
     level: VipLevel.GOLD_STAR,
-    tradingFee: "0.0020",
-    feeDiscount: "33.3%",
-    pointMultiplier: "1.4x",
-    rebate: "50%",
+    affiliateFee: "60%",
+    freeToken: "20,000U",
+    rebate: "60%",
+    earlyPoints: true,
     featured: true,
-    maintenanceVolume: "100M",
-    maintenanceUsers: 30,
   }
 ];
 
-export const XOXLogo: React.FC<{ className?: string }> = ({ className = "h-8" }) => (
+export const PredixLogo: React.FC<{ className?: string }> = ({ className = "h-8" }) => (
   <img
-    src="/xox-logo.jpeg"
-    alt="XOX"
+    src="/logo.png"
+    alt="predix"
     className={`${className} object-contain`}
   />
 );
+
+// Keep XOXLogo as alias for backward compatibility
+export const XOXLogo = PredixLogo;

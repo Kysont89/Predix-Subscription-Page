@@ -212,11 +212,11 @@ const WalletModal: React.FC<WalletModalProps> = ({ isOpen, onClose, onSelectWall
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-sm bg-[#111111] border border-white/10 rounded-xl p-6 shadow-2xl">
+      <div className="relative w-full max-w-sm bg-[#121214] border border-white/10 rounded-xl p-6 shadow-2xl">
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#929292] hover:text-white hover:border-white/20 transition-all"
+          className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#A0A0A8] hover:text-white hover:border-white/20 transition-all"
         >
           <X size={16} />
         </button>
@@ -226,7 +226,7 @@ const WalletModal: React.FC<WalletModalProps> = ({ isOpen, onClose, onSelectWall
           <>
             <div className="text-center mb-6">
               <h3 className="text-xl font-bold text-white mb-2">Select Network</h3>
-              <p className="text-[#929292] text-sm">Choose your preferred blockchain network</p>
+              <p className="text-[#A0A0A8] text-sm">Choose your preferred blockchain network</p>
             </div>
 
             <div className="space-y-3">
@@ -234,23 +234,23 @@ const WalletModal: React.FC<WalletModalProps> = ({ isOpen, onClose, onSelectWall
                 <button
                   key={network.id}
                   onClick={() => handleNetworkSelect(network)}
-                  className="w-full flex items-center gap-4 p-4 rounded-xl bg-[#030303] border border-white/5 hover:border-[#0b71ff]/30 hover:bg-[#0b71ff]/5 transition-all group"
+                  className="w-full flex items-center gap-4 p-4 rounded-xl bg-[#0A0A0C] border border-white/5 hover:border-[#3ECDB4]/30 hover:bg-[#3ECDB4]/5 transition-all group"
                 >
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden" style={{ backgroundColor: `${network.color}20` }}>
                     <NetworkIcon networkId={network.id} />
                   </div>
                   <div className="text-left flex-1">
-                    <p className="text-sm font-semibold text-white group-hover:text-[#0b71ff] transition-colors">
+                    <p className="text-sm font-semibold text-white group-hover:text-[#3ECDB4] transition-colors">
                       {network.name}
                     </p>
-                    <p className="text-xs text-[#929292]">Pay with USDT ({network.shortName})</p>
+                    <p className="text-xs text-[#A0A0A8]">Pay with USDT ({network.shortName})</p>
                   </div>
-                  <ChevronRight size={18} className="text-[#929292] group-hover:text-[#0b71ff]" />
+                  <ChevronRight size={18} className="text-[#A0A0A8] group-hover:text-[#3ECDB4]" />
                 </button>
               ))}
             </div>
 
-            <p className="text-center text-xs text-[#929292] mt-6">
+            <p className="text-center text-xs text-[#A0A0A8] mt-6">
               All payments are made in USDT stablecoin
             </p>
           </>
@@ -262,7 +262,7 @@ const WalletModal: React.FC<WalletModalProps> = ({ isOpen, onClose, onSelectWall
             {/* Back Button */}
             <button
               onClick={handleBack}
-              className="absolute top-4 left-4 w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#929292] hover:text-white hover:border-white/20 transition-all"
+              className="absolute top-4 left-4 w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#A0A0A8] hover:text-white hover:border-white/20 transition-all"
             >
               <ChevronLeft size={16} />
             </button>
@@ -274,7 +274,7 @@ const WalletModal: React.FC<WalletModalProps> = ({ isOpen, onClose, onSelectWall
                 </div>
                 <h3 className="text-xl font-bold text-white">Connect Wallet</h3>
               </div>
-              <p className="text-[#929292] text-sm">
+              <p className="text-[#A0A0A8] text-sm">
                 Choose a wallet for {selectedNetwork.name}
               </p>
             </div>
@@ -284,22 +284,22 @@ const WalletModal: React.FC<WalletModalProps> = ({ isOpen, onClose, onSelectWall
                 <button
                   key={wallet.id}
                   onClick={() => handleWalletSelect(wallet.id)}
-                  className="w-full flex items-center gap-4 p-4 rounded-xl bg-[#030303] border border-white/5 hover:border-[#0b71ff]/30 hover:bg-[#0b71ff]/5 transition-all group"
+                  className="w-full flex items-center gap-4 p-4 rounded-xl bg-[#0A0A0C] border border-white/5 hover:border-[#3ECDB4]/30 hover:bg-[#3ECDB4]/5 transition-all group"
                 >
                   <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center overflow-hidden p-1">
                     {wallet.icon}
                   </div>
                   <div className="text-left">
-                    <p className="text-sm font-semibold text-white group-hover:text-[#0b71ff] transition-colors">
+                    <p className="text-sm font-semibold text-white group-hover:text-[#3ECDB4] transition-colors">
                       {wallet.name}
                     </p>
-                    <p className="text-xs text-[#929292]">{wallet.description}</p>
+                    <p className="text-xs text-[#A0A0A8]">{wallet.description}</p>
                   </div>
                 </button>
               ))}
             </div>
 
-            <p className="text-center text-xs text-[#929292] mt-6">
+            <p className="text-center text-xs text-[#A0A0A8] mt-6">
               By connecting, you agree to our Terms of Service
             </p>
           </>

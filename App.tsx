@@ -170,7 +170,7 @@ const App: React.FC = () => {
   }, [wallet]);
 
   return (
-    <div className="min-h-screen grid-bg relative text-white selection:bg-[#0b71ff] selection:text-black">
+    <div className="min-h-screen grid-bg relative text-white selection:bg-[#3ECDB4] selection:text-black">
       <Header
         address={wallet.address}
         network={wallet.network}
@@ -237,7 +237,7 @@ const App: React.FC = () => {
         {appState === 'LANDING' && (
           <LandingHero
             onViewPackages={() => setAppState('DASHBOARD')}
-            onVisitWebsite={() => window.open('https://xox.exchange/', '_blank')}
+            onVisitWebsite={() => window.open('https://predix.io/', '_blank')}
           />
         )}
 
@@ -245,46 +245,53 @@ const App: React.FC = () => {
           <div className="max-w-7xl mx-auto px-6 py-16">
             {/* Header Section */}
             <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0b71ff]/10 border border-[#0b71ff]/20 text-[#0b71ff] text-xs font-medium mb-6">
-                <Sparkles size={14} />
-                VIP Subscription
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F05A5A]/10 border border-[#F05A5A]/20 mb-6">
+                <span className="w-2 h-2 rounded-full bg-[#F05A5A] animate-pulse"></span>
+                <span className="text-[#F05A5A] text-xs font-semibold uppercase tracking-wider">Partner Program</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-                Choose Your Plan
+              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white">
+                Become a Partner
               </h2>
-              <p className="text-[#929292] text-lg max-w-2xl mx-auto">
-                Unlock the full potential of XOX Exchange with reduced fees, point boosts, and direct commission rebates.
+              <p className="text-[#6B6B73] text-lg max-w-2xl mx-auto">
+                Join the PrediX Partner Program. Earn affiliate commissions, receive free tokens at TGE, and get rebates on your trades.
               </p>
             </div>
 
             {/* Wallet Info Card */}
-            <div className="max-w-md mx-auto mb-16">
-              <div className="bg-[#111111] border border-white/10 p-6 rounded-xl">
+            <div className="max-w-lg mx-auto mb-16">
+              <div
+                className="p-6 rounded-xl"
+                style={{
+                  background: 'linear-gradient(180deg, rgba(62, 205, 180, 0.05) 0%, #121214 100%)',
+                  borderTop: '2px solid #3ECDB4',
+                }}
+              >
                 {wallet.address && wallet.network ? (
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-xs text-[#929292] uppercase tracking-wider mb-1">Portfolio Balance</p>
-                      <p className="text-2xl font-bold text-white">
-                        {usdtBalance.toLocaleString()} <span className="text-[#0b71ff]">USDT</span>
+                      <p className="text-xs text-[#6B6B73] uppercase tracking-wider mb-1">Balance</p>
+                      <p className="text-3xl font-bold text-white">
+                        {usdtBalance.toLocaleString()} <span className="text-[#3ECDB4] text-lg">USDT</span>
                       </p>
-                      <p className="text-xs mt-1" style={{ color: wallet.network.color }}>
-                        on {wallet.network.name}
+                      <p className="text-xs mt-2 font-medium" style={{ color: wallet.network.color }}>
+                        {wallet.network.name}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-[#929292] uppercase tracking-wider mb-1">Current Tier</p>
+                      <p className="text-xs text-[#6B6B73] uppercase tracking-wider mb-1">Status</p>
                       <p className="text-lg font-semibold text-white">
-                        {currentVip === VipLevel.NONE ? 'Standard' : PACKAGES.find(p => p.level === currentVip)?.name.split(' - ')[1]}
+                        {currentVip === VipLevel.NONE ? 'Not a Partner' : PACKAGES.find(p => p.level === currentVip)?.name}
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <div className="text-center py-2">
+                  <div className="text-center py-4">
+                    <p className="text-[#6B6B73] text-sm mb-3">Connect your wallet to get started</p>
                     <button
                       onClick={openWalletModal}
-                      className="text-sm font-medium text-[#0b71ff] hover:text-white transition-colors"
+                      className="px-6 py-3 bg-[#3ECDB4] text-[#0A0A0C] font-semibold text-sm rounded-lg transition-all hover:bg-[#35b89f]"
                     >
-                      Connect wallet to view balance
+                      Connect Wallet
                     </button>
                   </div>
                 )}
@@ -292,7 +299,7 @@ const App: React.FC = () => {
             </div>
 
             {/* Pricing Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-20">
               {PACKAGES.map((pkg) => (
                 <PricingCard
                   key={pkg.id}
@@ -305,25 +312,16 @@ const App: React.FC = () => {
 
             {/* Supported Networks */}
             <div className="text-center">
-              <p className="text-xs text-[#929292] mb-4">Supported Networks</p>
-              <div className="flex items-center justify-center gap-6">
-                <div className="flex items-center gap-2 text-[#929292]">
-                  <div className="w-6 h-6 rounded-full bg-[#627EEA]/20 flex items-center justify-center">
-                    <span className="text-xs">ETH</span>
-                  </div>
-                  <span className="text-xs">Ethereum</span>
+              <p className="text-xs text-[#6B6B73] uppercase tracking-wider mb-4">Payment Networks</p>
+              <div className="flex items-center justify-center gap-4">
+                <div className="px-4 py-2 rounded-lg bg-[#1A1A1E] border border-[#242428]">
+                  <span className="text-sm text-[#9945FF] font-medium">Solana</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#929292]">
-                  <div className="w-6 h-6 rounded-full bg-[#F3BA2F]/20 flex items-center justify-center">
-                    <span className="text-xs">BNB</span>
-                  </div>
-                  <span className="text-xs">BSC</span>
+                <div className="px-4 py-2 rounded-lg bg-[#1A1A1E] border border-[#242428]">
+                  <span className="text-sm text-[#627EEA] font-medium">Ethereum</span>
                 </div>
-                <div className="flex items-center gap-2 text-[#929292]">
-                  <div className="w-6 h-6 rounded-full bg-[#FF0013]/20 flex items-center justify-center">
-                    <span className="text-xs">TRX</span>
-                  </div>
-                  <span className="text-xs">Tron</span>
+                <div className="px-4 py-2 rounded-lg bg-[#1A1A1E] border border-[#242428]">
+                  <span className="text-sm text-[#F3BA2F] font-medium">BSC</span>
                 </div>
               </div>
             </div>
@@ -373,12 +371,20 @@ const App: React.FC = () => {
 
       {txStep > 0 && subscribingPackage && wallet.network && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-6 bg-black/90 backdrop-blur-md">
-          <div className="relative w-full max-w-md bg-[#111111] border border-white/10 rounded-xl p-8 shadow-2xl">
+          <div
+            className="relative w-full max-w-md rounded-xl p-8 shadow-2xl overflow-hidden"
+            style={{
+              background: 'linear-gradient(180deg, rgba(62, 205, 180, 0.05) 0%, #121214 100%)',
+            }}
+          >
+            {/* Top border */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-[#3ECDB4]" />
+
             {/* Close button */}
             {!isProcessingPayment && (
               <button
                 onClick={handleCancelPayment}
-                className="absolute top-4 right-4 text-[#929292] hover:text-white transition-colors"
+                className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#1A1A1E] border border-[#242428] flex items-center justify-center text-[#6B6B73] hover:text-white hover:border-[#3ECDB4]/30 transition-all"
               >
                 ✕
               </button>
@@ -388,26 +394,27 @@ const App: React.FC = () => {
               <h3 className="text-xl font-bold text-white mb-2">
                 {isProcessingPayment ? 'Processing Payment' : 'Confirm Payment'}
               </h3>
-              <p className="text-[#929292] text-sm">
+              <p className="text-[#6B6B73] text-sm">
                 Paying {subscribingPackage.price.toLocaleString()} USDT on {wallet.network.name}
               </p>
             </div>
 
             {/* Payment Details */}
-            <div className="bg-[#030303] rounded-lg p-4 mb-6 border border-white/5">
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-sm text-[#929292]">Package</span>
-                <span className="text-sm text-white font-medium">{subscribingPackage.name}</span>
+            <div className="bg-[#0A0A0C] rounded-lg p-4 mb-6 border border-[#1A1A1E]">
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-sm text-[#6B6B73]">Package</span>
+                <span className="text-sm text-white font-semibold">{subscribingPackage.name}</span>
               </div>
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-sm text-[#929292]">Network</span>
-                <span className="text-sm font-medium" style={{ color: wallet.network.color }}>
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-sm text-[#6B6B73]">Network</span>
+                <span className="text-sm font-semibold" style={{ color: wallet.network.color }}>
                   {wallet.network.name}
                 </span>
               </div>
+              <div className="h-px w-full bg-[#1A1A1E] my-3" />
               <div className="flex justify-between items-center">
-                <span className="text-sm text-[#929292]">Amount</span>
-                <span className="text-sm text-white font-bold">{subscribingPackage.price.toLocaleString()} USDT</span>
+                <span className="text-sm text-[#6B6B73]">Total</span>
+                <span className="text-lg text-white font-bold">{subscribingPackage.price.toLocaleString()} <span className="text-[#3ECDB4]">USDT</span></span>
               </div>
             </div>
 
@@ -415,23 +422,21 @@ const App: React.FC = () => {
             {isProcessingPayment && (
               <div className="mb-6">
                 <div className="flex items-center justify-center gap-3 mb-4">
-                  <Loader2 className="animate-spin text-[#0b71ff]" size={24} />
+                  <Loader2 className="animate-spin text-[#3ECDB4]" size={24} />
                   <span className="text-sm text-white">{paymentStatus || 'Processing...'}</span>
                 </div>
-                <div className="w-full bg-[#030303] rounded-full h-2">
-                  <div className="bg-[#0b71ff] h-2 rounded-full animate-pulse" style={{ width: '60%' }}></div>
+                <div className="w-full bg-[#1A1A1E] rounded-full h-1.5">
+                  <div className="bg-[#3ECDB4] h-1.5 rounded-full animate-pulse" style={{ width: '60%' }}></div>
                 </div>
               </div>
             )}
 
             {/* Error Message */}
             {paymentError && (
-              <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/20">
+              <div className="mb-6 p-4 rounded-lg bg-[#F05A5A]/10 border border-[#F05A5A]/20">
                 <div className="flex items-start gap-3">
-                  <AlertTriangle size={18} className="text-red-400 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-sm text-red-400">{paymentError}</p>
-                  </div>
+                  <AlertTriangle size={18} className="text-[#F05A5A] flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-[#F05A5A]">{paymentError}</p>
                 </div>
               </div>
             )}
@@ -442,14 +447,13 @@ const App: React.FC = () => {
                 <button
                   onClick={handleProcessPayment}
                   disabled={isProcessingPayment}
-                  className="w-full py-4 bg-[#0b71ff] text-white text-sm font-semibold rounded-lg hover:bg-[#0960d9] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-[#3ECDB4] text-[#0A0A0C] text-sm font-semibold rounded-lg hover:bg-[#35b89f] hover:shadow-[0_0_20px_rgba(62,205,180,0.3)] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  <Shield size={18} />
-                  Confirm & Pay {subscribingPackage.price.toLocaleString()} USDT
+                  Confirm Payment
                 </button>
                 <button
                   onClick={handleCancelPayment}
-                  className="w-full py-3 bg-transparent border border-white/10 text-[#929292] text-sm font-medium rounded-lg hover:bg-white/5 hover:text-white transition-all"
+                  className="w-full py-3 bg-transparent border border-[#242428] text-[#A0A0A8] text-sm font-medium rounded-lg hover:bg-[#1A1A1E] hover:text-white transition-all"
                 >
                   Cancel
                 </button>
@@ -458,8 +462,8 @@ const App: React.FC = () => {
 
             {/* Processing Info */}
             {isProcessingPayment && (
-              <p className="text-center text-xs text-[#929292] mt-4">
-                Please confirm the transactions in your wallet. Do not close this window.
+              <p className="text-center text-xs text-[#6B6B73] mt-4">
+                Please confirm the transaction in your wallet. Do not close this window.
               </p>
             )}
           </div>
@@ -479,134 +483,135 @@ const App: React.FC = () => {
 const LandingHero: React.FC<{ onViewPackages: () => void; onVisitWebsite: () => void }> = ({ onViewPackages, onVisitWebsite }) => (
   <div className="relative">
     {/* Hero Section */}
-    <div className="max-w-7xl mx-auto px-6 pt-16 pb-24 flex flex-col items-center text-center">
+    <div className="max-w-7xl mx-auto px-6 pt-20 pb-32 flex flex-col items-center text-center">
       {/* Badge */}
-      <div className="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0b71ff]/10 border border-[#0b71ff]/20 text-[#0b71ff] text-xs font-medium">
-        <span className="w-2 h-2 rounded-full bg-[#0b71ff] animate-pulse"></span>
-        V1 Protocol Testing
+      <div className="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F05A5A]/10 border border-[#F05A5A]/20">
+        <span className="w-2 h-2 rounded-full bg-[#F05A5A] animate-pulse"></span>
+        <span className="text-[#F05A5A] text-xs font-semibold uppercase tracking-wider">Live on Solana</span>
       </div>
 
-      {/* Tagline */}
-      <p className="text-[#929292] text-lg mb-6 font-medium">
-        One email | One wallet | Trading & Staking
-      </p>
-
       {/* Main Heading */}
-      <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-[1.1]">
-        Experience of{' '}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0b71ff] to-[#3b9cff]">
-          Exchange
+      <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-[1.05]">
+        <span className="text-white">The Future of</span>
+        <br />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3ECDB4] via-[#4CC9F0] to-[#3ECDB4]">
+          Predictions
         </span>
       </h1>
 
       {/* Subheading */}
-      <p className="max-w-2xl text-[#929292] text-lg md:text-xl mb-12 leading-relaxed">
-        Decentralized Exchange with Ultra-Fast Seamless Trading Experience
+      <p className="max-w-2xl text-[#6B6B73] text-lg md:text-xl mb-4 leading-relaxed">
+        The world's first decentralized esports and sports trading & prediction market
+      </p>
+
+      {/* Tagline */}
+      <p className="text-[#A0A0A8] text-sm mb-12 font-medium tracking-wide">
+        By the community. For the community.
       </p>
 
       {/* CTA Buttons */}
       <div className="flex flex-col sm:flex-row gap-4">
         <button
           onClick={onViewPackages}
-          className="group px-8 py-4 bg-[#0b71ff] text-white font-semibold text-sm rounded-lg flex items-center justify-center gap-2 transition-all hover:bg-[#0960d9] active:scale-95"
+          className="group px-10 py-4 bg-[#3ECDB4] text-[#0A0A0C] font-semibold text-sm rounded-lg flex items-center justify-center gap-2 transition-all hover:bg-[#35b89f] hover:shadow-[0_0_30px_rgba(62,205,180,0.3)] active:scale-95"
         >
-          Subscribe
+          Become a Partner
           <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
         </button>
 
         <button
           onClick={onVisitWebsite}
-          className="px-8 py-4 bg-transparent border border-white/20 text-white font-semibold text-sm rounded-lg transition-all hover:bg-white/5 hover:border-white/30 flex items-center justify-center gap-2 active:scale-95"
+          className="px-10 py-4 bg-transparent border border-[#242428] text-white font-semibold text-sm rounded-lg transition-all hover:bg-[#1A1A1E] hover:border-[#3ECDB4]/30 flex items-center justify-center gap-2 active:scale-95"
         >
-          Visit Website
+          Launch App
           <ExternalLink size={18} />
         </button>
       </div>
 
       {/* Supported Networks Badge */}
-      <div className="mt-12 flex items-center gap-3">
-        <span className="text-xs text-[#929292]">Pay with USDT on:</span>
-        <div className="flex items-center gap-2">
-          <div className="px-2 py-1 rounded-md bg-[#627EEA]/10 border border-[#627EEA]/20">
-            <span className="text-xs text-[#627EEA]">ETH</span>
+      <div className="mt-16 flex flex-col items-center gap-4">
+        <span className="text-xs text-[#6B6B73] uppercase tracking-wider">Supported Networks</span>
+        <div className="flex items-center gap-3">
+          <div className="px-4 py-2 rounded-lg bg-[#1A1A1E] border border-[#242428]">
+            <span className="text-sm text-[#9945FF] font-medium">Solana</span>
           </div>
-          <div className="px-2 py-1 rounded-md bg-[#F3BA2F]/10 border border-[#F3BA2F]/20">
-            <span className="text-xs text-[#F3BA2F]">BNB</span>
+          <div className="px-4 py-2 rounded-lg bg-[#1A1A1E] border border-[#242428]">
+            <span className="text-sm text-[#627EEA] font-medium">Ethereum</span>
           </div>
-          <div className="px-2 py-1 rounded-md bg-[#FF0013]/10 border border-[#FF0013]/20">
-            <span className="text-xs text-[#FF0013]">TRX</span>
+          <div className="px-4 py-2 rounded-lg bg-[#1A1A1E] border border-[#242428]">
+            <span className="text-sm text-[#F3BA2F] font-medium">BSC</span>
           </div>
         </div>
       </div>
     </div>
 
     {/* Features Section */}
-    <div className="max-w-7xl mx-auto px-6 py-24">
+    <div className="max-w-7xl mx-auto px-6 py-24 border-t border-[#1A1A1E]">
       <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">High-Performance Trading for Everyone</h2>
-        <p className="text-[#929292] text-lg max-w-2xl mx-auto">
-          Trade Anytime, Anywhere with institutional-grade infrastructure
+        <p className="text-[#3ECDB4] text-xs font-semibold uppercase tracking-widest mb-4">Why PrediX</p>
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Built Different</h2>
+        <p className="text-[#6B6B73] text-lg max-w-2xl mx-auto">
+          A truly decentralized prediction exchange where the community drives value
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <FeatureCard
-          icon={<DollarSign size={24} />}
-          title="Ultra-Low Costs"
-          description="Minimal trading fees with transparent pricing structure"
+          icon={<Globe size={20} />}
+          title="Decentralized"
+          description="Community-powered prediction exchange without centralized gatekeepers"
+          color="#F05A5A"
         />
         <FeatureCard
-          icon={<TrendingUp size={24} />}
-          title="Near-Zero Slippage"
-          description="Deep liquidity pools ensure minimal price impact"
+          icon={<Layers size={20} />}
+          title="User-Created Markets"
+          description="Create and trade your own prediction markets as an active participant"
+          color="#4CC9F0"
         />
         <FeatureCard
-          icon={<Globe size={24} />}
-          title="Broad Asset Coverage"
-          description="Trade a wide range of perpetual contracts"
+          icon={<TrendingUp size={20} />}
+          title="Financial Assets"
+          description="Prediction outcomes trade like assets with dynamic pricing"
+          color="#3ECDB4"
         />
         <FeatureCard
-          icon={<Zap size={24} />}
-          title="Instant Execution"
-          description="Lightning-fast order matching and settlement"
+          icon={<Shield size={20} />}
+          title="On-Chain Settlement"
+          description="All transactions happen on-chain for complete transparency"
+          color="#F05A5A"
         />
         <FeatureCard
-          icon={<Layers size={24} />}
-          title="Ultra-Deep Liquidity"
-          description="Institution-grade depth through hybrid aggregation"
+          icon={<DollarSign size={20} />}
+          title="Fair Economics"
+          description="Revenue sharing designed to benefit users, not the platform"
+          color="#4CC9F0"
         />
         <FeatureCard
-          icon={<Clock size={24} />}
-          title="Lightning-Fast"
-          description="200,000+ orders per second throughput"
-        />
-        <FeatureCard
-          icon={<Shield size={24} />}
-          title="Proven Security"
-          description="StarkEx zero-knowledge rollups on Ethereum L1"
-        />
-        <FeatureCard
-          icon={<BarChart3 size={24} />}
-          title="Unified Experience"
-          description="Cross-chain deposits and DeFi connectivity"
+          icon={<Zap size={20} />}
+          title="Infrastructure Only"
+          description="PrediX is infrastructure—the platform belongs to the community"
+          color="#3ECDB4"
         />
       </div>
     </div>
 
     {/* Footer */}
-    <footer className="border-t border-white/5 mt-12 bg-[#030303]">
+    <footer className="border-t border-white/5 mt-12 bg-[#0A0A0C]">
       <div className="max-w-7xl mx-auto px-6 py-16">
         {/* Footer Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {/* Logo & Social */}
           <div className="col-span-2 md:col-span-1">
-            <img src="/xox-logo.jpeg" alt="XOX" className="h-8 w-auto mb-6" />
+            <img src="/logo.png" alt="predix" className="h-8 w-auto mb-6" />
             <div className="flex items-center gap-4">
-              <a href="https://x.com/xox_DEX" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-[#111111] border border-white/10 flex items-center justify-center text-[#929292] hover:text-white hover:border-white/20 transition-all">
+              <a href="https://x.com/predix" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-[#121214] border border-white/10 flex items-center justify-center text-[#A0A0A8] hover:text-white hover:border-white/20 transition-all">
                 <i className="fab fa-x-twitter"></i>
               </a>
-              <a href="https://discord.gg/x7Hpa9g7As" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-[#111111] border border-white/10 flex items-center justify-center text-[#929292] hover:text-white hover:border-white/20 transition-all">
+              <a href="https://discord.gg/predix" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-[#121214] border border-white/10 flex items-center justify-center text-[#A0A0A8] hover:text-white hover:border-white/20 transition-all">
                 <i className="fab fa-discord"></i>
+              </a>
+              <a href="https://t.me/predix" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-[#121214] border border-white/10 flex items-center justify-center text-[#A0A0A8] hover:text-white hover:border-white/20 transition-all">
+                <i className="fab fa-telegram"></i>
               </a>
             </div>
           </div>
@@ -615,17 +620,19 @@ const LandingHero: React.FC<{ onViewPackages: () => void; onVisitWebsite: () => 
           <div>
             <h4 className="text-white font-semibold text-sm mb-4">Product</h4>
             <ul className="space-y-3">
-              <li><a href="https://xox.exchange" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">Launch App</a></li>
-              <li><a href="https://xox.exchange/download" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">iOS Download</a></li>
-              <li><a href="https://xox.exchange/download" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">Android Download</a></li>
+              <li><a href="https://predix.io" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">Launch App</a></li>
+              <li><a href="https://predix.io/markets" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">Explore Markets</a></li>
+              <li><a href="https://predix.io/create" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">Create Market</a></li>
             </ul>
           </div>
 
-          {/* Developer */}
+          {/* Resources */}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">Developer</h4>
+            <h4 className="text-white font-semibold text-sm mb-4">Resources</h4>
             <ul className="space-y-3">
-              <li><a href="https://docs.xox.exchange/" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">Documentation</a></li>
+              <li><a href="https://docs.predix.io/" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">Documentation</a></li>
+              <li><a href="https://docs.predix.io/api" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">API Reference</a></li>
+              <li><a href="https://github.com/predix" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">GitHub</a></li>
             </ul>
           </div>
 
@@ -633,35 +640,44 @@ const LandingHero: React.FC<{ onViewPackages: () => void; onVisitWebsite: () => 
           <div>
             <h4 className="text-white font-semibold text-sm mb-4">About</h4>
             <ul className="space-y-3">
-              <li><a href="https://docs.xox.exchange/" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">About XOX</a></li>
-              <li><a href="https://docs.xox.exchange/about/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">Privacy Policy</a></li>
-              <li><a href="https://docs.xox.exchange/about/terms-of-use" target="_blank" rel="noopener noreferrer" className="text-[#929292] hover:text-white text-sm transition-colors">Terms of Use</a></li>
+              <li><a href="https://predix.io/about" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">About PrediX</a></li>
+              <li><a href="https://predix.io/privacy" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">Privacy Policy</a></li>
+              <li><a href="https://predix.io/terms" target="_blank" rel="noopener noreferrer" className="text-[#A0A0A8] hover:text-white text-sm transition-colors">Terms of Use</a></li>
             </ul>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="pt-8 border-t border-white/5">
-          <p className="text-[#929292] text-sm">© 2026 XOX. All rights reserved.</p>
+          <p className="text-[#A0A0A8] text-sm">© 2026 PrediX. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
     {/* Decorative blur elements */}
     <div className="absolute -z-10 top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-      <div className="absolute top-[10%] left-[5%] w-96 h-96 bg-[#0b71ff]/8 rounded-full blur-[150px]"></div>
-      <div className="absolute top-[30%] right-[5%] w-80 h-80 bg-[#0b71ff]/5 rounded-full blur-[120px]"></div>
+      <div className="absolute top-[10%] left-[5%] w-96 h-96 bg-[#3ECDB4]/8 rounded-full blur-[150px]"></div>
+      <div className="absolute top-[30%] right-[5%] w-80 h-80 bg-[#3ECDB4]/5 rounded-full blur-[120px]"></div>
     </div>
   </div>
 );
 
-const FeatureCard: React.FC<{ icon: React.ReactNode; title: string; description: string }> = ({ icon, title, description }) => (
-  <div className="p-6 rounded-xl bg-[#111111] border border-white/5 hover:border-[#0b71ff]/30 transition-all group">
-    <div className="w-12 h-12 rounded-lg bg-[#0b71ff]/10 flex items-center justify-center text-[#0b71ff] mb-4 group-hover:bg-[#0b71ff]/20 transition-colors">
+const FeatureCard: React.FC<{ icon: React.ReactNode; title: string; description: string; color?: string }> = ({ icon, title, description, color = '#3ECDB4' }) => (
+  <div
+    className="p-5 rounded-xl transition-all duration-300 group hover:translate-y-[-2px]"
+    style={{
+      background: `linear-gradient(180deg, ${color}08 0%, #121214 100%)`,
+      borderTop: `2px solid ${color}`,
+    }}
+  >
+    <div
+      className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 transition-colors"
+      style={{ backgroundColor: `${color}15`, color: color }}
+    >
       {icon}
     </div>
-    <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
-    <p className="text-sm text-[#929292] leading-relaxed">{description}</p>
+    <h3 className="text-base font-semibold text-white mb-2">{title}</h3>
+    <p className="text-sm text-[#6B6B73] leading-relaxed">{description}</p>
   </div>
 );
 

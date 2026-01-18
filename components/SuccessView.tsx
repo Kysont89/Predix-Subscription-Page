@@ -39,22 +39,22 @@ const SuccessView: React.FC<SuccessViewProps> = ({ pkg, txHash, network, onRetur
     <div className="max-w-2xl mx-auto px-6 py-24 flex flex-col items-center text-center">
       {/* Success Icon */}
       <div className="relative mb-8">
-        <div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center">
-          <CheckCircle2 size={40} className="text-green-500" />
+        <div className="w-24 h-24 rounded-2xl flex items-center justify-center" style={{ background: 'linear-gradient(180deg, rgba(62, 205, 180, 0.2) 0%, rgba(62, 205, 180, 0.05) 100%)' }}>
+          <CheckCircle2 size={48} className="text-[#3ECDB4]" />
         </div>
       </div>
 
       {/* Success Message */}
-      <h2 className="text-3xl md:text-4xl font-bold mb-3">Subscription Successful!</h2>
-      <p className="text-[#929292] text-lg mb-6">Welcome to the elite trading experience</p>
+      <h2 className="text-3xl md:text-4xl font-bold mb-3 text-white">Welcome to PrediX!</h2>
+      <p className="text-[#6B6B73] text-lg mb-8">Your partner membership is now active</p>
 
       {/* Transaction Info */}
       {txHash && network && (
-        <div className="w-full bg-[#030303] border border-white/5 p-4 rounded-lg mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-[#929292]">Transaction Hash</span>
-            <span className="text-xs px-2 py-0.5 rounded" style={{
-              backgroundColor: `${network.color}20`,
+        <div className="w-full bg-[#0A0A0C] border border-[#1A1A1E] p-4 rounded-xl mb-8">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs text-[#6B6B73] uppercase tracking-wider">Transaction Hash</span>
+            <span className="text-xs px-2 py-1 rounded-md font-medium" style={{
+              backgroundColor: `${network.color}15`,
               color: network.color
             }}>
               {network.shortName}
@@ -62,17 +62,17 @@ const SuccessView: React.FC<SuccessViewProps> = ({ pkg, txHash, network, onRetur
           </div>
           <div className="flex items-center justify-between gap-2">
             <code className="text-sm text-white font-mono">{formatTxHash(txHash)}</code>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               <button
                 onClick={copyTxHash}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#929292] hover:text-white transition-all"
+                className="p-2 rounded-lg bg-[#1A1A1E] border border-[#242428] text-[#6B6B73] hover:text-white hover:border-[#3ECDB4]/30 transition-all"
                 title="Copy transaction hash"
               >
-                {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
+                {copied ? <Check size={14} className="text-[#3ECDB4]" /> : <Copy size={14} />}
               </button>
               <button
                 onClick={openExplorer}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#929292] hover:text-white transition-all"
+                className="p-2 rounded-lg bg-[#1A1A1E] border border-[#242428] text-[#6B6B73] hover:text-white hover:border-[#3ECDB4]/30 transition-all"
                 title="View on explorer"
               >
                 <ExternalLink size={14} />
@@ -83,29 +83,35 @@ const SuccessView: React.FC<SuccessViewProps> = ({ pkg, txHash, network, onRetur
       )}
 
       {/* Package Details Card */}
-      <div className="w-full bg-[#111111] border border-white/10 p-8 rounded-xl mb-10">
-        <p className="text-xs text-[#0b71ff] uppercase tracking-wider font-medium mb-3">Your New Status</p>
-        <h3 className="text-2xl font-bold text-white mb-6">{pkg.name}</h3>
+      <div
+        className="w-full p-8 rounded-xl mb-10 overflow-hidden relative"
+        style={{
+          background: 'linear-gradient(180deg, rgba(62, 205, 180, 0.08) 0%, #121214 100%)',
+        }}
+      >
+        <div className="absolute top-0 left-0 right-0 h-1 bg-[#3ECDB4]" />
+        <p className="text-xs text-[#3ECDB4] uppercase tracking-widest font-semibold mb-3">Your Partner Tier</p>
+        <h3 className="text-2xl font-bold text-white mb-8">{pkg.name}</h3>
 
         <div className="grid grid-cols-3 gap-6">
-          <Stat label="Trading Fee" value={pkg.tradingFee} />
-          <Stat label="Multiplier" value={pkg.pointMultiplier} />
-          <Stat label="Rebate" value={pkg.rebate} />
+          <Stat label="Affiliate Fee" value={pkg.affiliateFee} />
+          <Stat label="Free Tokens" value={pkg.freeToken} />
+          <Stat label="Trade Rebate" value={pkg.rebate} />
         </div>
       </div>
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
         <button
-          onClick={() => window.open('https://xox.exchange', '_blank')}
-          className="flex-1 px-6 py-3.5 bg-[#0b71ff] text-white font-semibold text-sm rounded-lg flex items-center justify-center gap-2 transition-all hover:bg-[#0960d9] active:scale-95"
+          onClick={() => window.open('https://predix.io', '_blank')}
+          className="flex-1 px-6 py-4 bg-[#3ECDB4] text-[#0A0A0C] font-semibold text-sm rounded-lg flex items-center justify-center gap-2 transition-all hover:bg-[#35b89f] hover:shadow-[0_0_20px_rgba(62,205,180,0.3)] active:scale-95"
         >
-          Start Trading
+          Launch App
           <ExternalLink size={16} />
         </button>
         <button
           onClick={onReturn}
-          className="flex-1 px-6 py-3.5 bg-white/5 border border-white/10 text-white font-semibold text-sm rounded-lg transition-all hover:bg-white/10 active:scale-95"
+          className="flex-1 px-6 py-4 bg-transparent border border-[#242428] text-white font-semibold text-sm rounded-lg transition-all hover:bg-[#1A1A1E] active:scale-95"
         >
           Back to Dashboard
         </button>
@@ -116,8 +122,8 @@ const SuccessView: React.FC<SuccessViewProps> = ({ pkg, txHash, network, onRetur
 
 const Stat: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="text-center">
-    <p className="text-xs text-[#929292] uppercase tracking-wider mb-1">{label}</p>
-    <p className="text-lg font-semibold text-white">{value}</p>
+    <p className="text-xs text-[#6B6B73] uppercase tracking-wider mb-2">{label}</p>
+    <p className="text-xl font-bold text-white">{value}</p>
   </div>
 );
 

@@ -11,13 +11,11 @@ export interface Package {
   name: string;
   price: number;
   level: VipLevel;
-  tradingFee: string;
-  feeDiscount: string;
-  pointMultiplier: string;
+  affiliateFee: string;
+  freeToken: string;
   rebate: string;
+  earlyPoints: boolean;
   featured?: boolean;
-  maintenanceVolume: string;
-  maintenanceUsers?: number;
 }
 
 export interface SubscriptionRecord {
